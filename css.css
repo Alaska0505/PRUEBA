@@ -1,0 +1,204 @@
+body{
+    background-color:rgb(241, 181, 191) ;
+}
+
+header{
+    background-color: rgb(238, 68, 139);
+    color:rgb(252, 251, 251);
+    text-align: center;
+    font-family: Algerian;
+}
+.franja-roja{
+    background-color: white;
+    color:black;
+}
+.franja-R{
+background-color: rgb(226, 82, 171);
+color: white;
+padding: 10PX;
+}
+
+    .lista{
+    display: flex; 
+    justify-content: center; 
+    list-style: none; 
+    padding: 20PX; 
+    }
+    .lista li {
+display: inline-block;
+margin-right: 10px; 
+    }
+a {
+color: rgb(7, 7, 7);
+text-decoration: none;
+}
+a:hover {
+  color: rgb(27, 17, 175);
+}
+
+.form-group {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="datetime-local"],
+.form-group input[type="number"],
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Asegura que el padding no cambie el ancho total */
+}
+
+/* Estilos para los items de producto (dinámicos) */
+.producto-item {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr; /* Columna Producto, Cantidad, Precio */
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+    margin-bottom: 10px;
+}
+
+.producto-item label {
+    font-weight: normal; /* Etiquetas dentro del grid menos prominentes */
+}
+
+/* Botones */
+.btn-principal {
+    background-color: #28a745; /* Verde */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.btn-secundario {
+    background-color: #6c757d; /* Gris */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.totales {
+    text-align: right;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 2px solid #007bff;
+}
+
+.totales h3 {
+    color: #007bff;
+}
+.escenario {
+    width: 300px;
+    height: 300px;
+    margin-top: 50px;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* ------------------------------------- */
+/* Carrusel Circular y Animación */
+/* ------------------------------------- */
+.carrousel-circular {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    
+    /* ANIMACIÓN DE ROTACIÓN */
+    animation: rotar 25s infinite linear; 
+}
+
+/* PAUSA AL COLOCAR EL PUNTERO */
+.carrousel-circular:hover {
+    animation-play-state: paused; /* Detiene la animación al hacer hover */
+}
+
+/* ------------------------------------- */
+/* Definición de la Animación */
+/* ------------------------------------- */
+@keyframes rotar {
+    from {
+        transform: rotateY(0deg); /* Empieza en 0 grados */
+    }
+    to {
+        transform: rotateY(360deg); /* Gira 360 grados */
+    }
+}
+
+/* ------------------------------------- */
+/* Estilos y Posicionamiento de Productos */
+/* ------------------------------------- */
+
+.producto-ite {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 3px solid #3498db;
+    background-color: #ffffff;
+    border-radius: 50%; /* Hace que cada producto sea circular */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    
+    /* Centrar el producto en el contenedor */
+    top: 50%;
+    left: 50%;
+    margin-top: -50px;
+    margin-left: -50px;
+}
+
+/* POSICIONAMIENTO DE CADA PRODUCTO EN EL CÍRCULO */
+/* El ángulo se calcula como 360 grados / número de productos (8) = 45 grados por producto */
+
+/* La rotación (rotateY) posiciona el ítem en el círculo */
+/* La traslación (translateZ) empuja el ítem hacia adelante para crear el radio */
+.carrousel-circular .producto-item:nth-child(1) { 
+    transform: rotateY(0deg) translateZ(250px); 
+}
+.carrousel-circular .producto-item:nth-child(2) { 
+    transform: rotateY(45deg) translateZ(250px); 
+}
+.carrousel-circular .producto-item:nth-child(3) { 
+    transform: rotateY(90deg) translateZ(250px); 
+}
+.carrousel-circular .producto-item:nth-child(4) { 
+    transform: rotateY(135deg) translateZ(250px); 
+}
+.carrousel-circular .producto-item:nth-child(5) { 
+    transform: rotateY(180deg) translateZ(250px); 
+}
+.carrousel-circular .producto-item:nth-child(6) { 
+    transform: rotateY(225deg) translateZ(250px); 
+}
+.carrousel-circular .producto-item:nth-child(7) { 
+    transform: rotateY(270deg) translateZ(250px); 
+}
+.carrousel-circular .producto-item:nth-child(8) { 
+    transform: rotateY(315deg) translateZ(250px); 
+}
+

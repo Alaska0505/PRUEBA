@@ -1,0 +1,75 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DULCERIA</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+     <header><BR>
+        <h1>*DULCERIA*</h1>
+        <div class="franja-roja">
+<ul class="lista">
+    <h2>
+     <li><a href="PRODUCTOS.html">PRODUCTOS</a></li>
+         <li> VENTAS</li>
+</ul></h2>
+        </div>
+        <div class="franja-R">
+       <H3>  <marquee behavior="alternate">....NO PREGUNTE....</marquee></H3> 
+        </div>
+    </header>
+     <main>
+        <h2>Registrar Nueva Venta Manual</h2>
+        
+        <section id="registro-venta-for">
+            <form action="procesar_registro_venta.php" method="POST">
+                
+                <h3>Información de la Transacción</h3>
+
+                <div class="form-group">
+                    <label for="fecha_venta">Fecha de la Venta:</label>
+                    <input type="datetime-local" id="fecha_venta" name="fecha_venta" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_cliente">Cliente (ID o Nombre):</label>
+                    <input type="text" id="id_cliente" name="id_cliente" placeholder="Buscar ID de Usuario o Nombre" required>
+                </div>
+                
+                <h3>Productos Vendidos</h3>
+                <div id="productos-container">
+                    <div class="producto-ite">
+                        <label for="producto_1">Producto:</label>
+                        <select id="producto_1" name="productos[]" required>
+                            <option value="">Seleccione un Producto</option>
+                            <option value="1">BOCADIN</option>
+                            <option value="2">PICAFRESA</option>
+                             <option value="3">OTRA OPCION</option>
+                              <option value="4">OTRA OPCION</option>
+                               <option value="5">OTRA OPCION</option>
+                        </select>
+                        
+                        <label for="cantidad_1">Cantidad:</label>
+                        <input type="number" id="cantidad_1" name="cantidades[]" min="1" value="1" required>
+                        
+                        <label for="precio_1">Precio Unitario:</label>
+                        <input type="number" id="precio_1" name="precios_unitarios[]" step="0.01" value="0.00" required>
+                    </div>
+                </div>
+
+                <button type="button" id="agregar-producto" class="btn-secundario">Añadir Otro Producto</button>
+                <hr>
+
+                <div class="totales">
+                    <p>Subtotal: <span id="subtotal">$0.00</span></p>
+                    <p>Impuestos (IVA): <span id="impuestos">$0.00</span></p>
+                    <h3>Total a Pagar: <span id="total_final">$0.00</span></h3>
+                    <input type="hidden" name="total_final_hidden" id="total_final_hidden">
+                </div>
+
+                <button type="submit" class="btn-principal">Guardar Registro de Venta</button>
+            </form>
+        </section>
+    </main> 
+</html>
